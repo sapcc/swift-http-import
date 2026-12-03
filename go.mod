@@ -6,10 +6,10 @@ require (
 	github.com/ProtonMail/go-crypto v1.5.2
 	github.com/cactus/go-statsd-client/v6 v6.0.0
 	github.com/gophercloud/gophercloud/v2 v2.16.0
-	github.com/gophercloud/utils/v2 v2.0.0-20260922174841-b4759ea0529b
+	github.com/gophercloud/utils/v2 v2.0.0-20261130144151-10bef8345b5d
 	github.com/klauspost/compress v1.20.5
 	github.com/sapcc/go-api-declarations v1.25.1
-	github.com/sapcc/go-bits v0.0.0-20261126170205-c4438fd89447
+	github.com/sapcc/go-bits v0.0.0-20261203170234-1369d8cfc216
 	github.com/ulikunitz/xz v0.5.17
 	go.xyrillian.de/gg v1.21.0
 	go.xyrillian.de/schwift/v2 v2.2.2
