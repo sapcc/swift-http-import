@@ -275,8 +275,13 @@ func (f File) uploadNormalObject(ctx context.Context, body io.Reader, hdr schwif
 	return false
 }
 
-func (f File) uploadLargeObject(ctx context.Context, body io.Reader, hdr schwift.ObjectHeaders, cleanupOldSegments bool) bool {
+func (f File) uploadLargeObject(ctx context.Context, body io.Reader, hdr schwift.ObjectHeaders, cleanupOldSegments bool) (ok bool) {
 	object := f.TargetObject()
+	defer func() {
+		if !ok {
+			cleanupFailedUpload(ctx, object)
+		}
+	}()
 
 	lo, err := object.AsNewLargeObject(ctx, schwift.SegmentingOptions{
 		SegmentContainer: f.Job.Segmenting.Container,
@@ -284,28 +289,31 @@ func (f File) uploadLargeObject(ctx context.Context, body io.Reader, hdr schwift
 	}, &schwift.TruncateOptions{
 		DeleteSegments: cleanupOldSegments,
 	})
-	if err == nil {
-		XDeleteAtHeader := schwift.NewObjectHeaders()
-		if hdr.ExpiresAt().Exists() {
-			XDeleteAtHeader.ExpiresAt().Set(hdr.ExpiresAt().Get())
-		}
-		err = lo.Append(ctx, body, int64(f.Job.Segmenting.SegmentSize), XDeleteAtHeader.ToOpts()) //nolint:gosec // Schwift API demands this for now
-	}
-	if err == nil {
-		err = lo.WriteManifest(ctx, hdr.ToOpts())
-	}
-	if err == nil {
-		logg.Info("PUT %s has created a Static Large Object with segments in %s/%s/",
-			object.FullName(), lo.SegmentContainer().Name(), lo.SegmentPrefix(),
-		)
-		return true
+	if err != nil {
+		logg.Error("PUT %s as Static Large Object failed while initializing large object: %s", object.FullName(), err.Error())
+		return false
 	}
 
-	logg.Error("PUT %s as Static Large Object failed: %s", object.FullName(), err.Error())
+	XDeleteAtHeader := schwift.NewObjectHeaders()
+	if hdr.ExpiresAt().Exists() {
+		XDeleteAtHeader.ExpiresAt().Set(hdr.ExpiresAt().Get())
+	}
+	err = lo.Append(ctx, body, int64(f.Job.Segmenting.SegmentSize), XDeleteAtHeader.ToOpts()) //nolint:gosec // Schwift API demands this for now
+	if err != nil {
+		logg.Error("PUT %s as Static Large Object failed while uploading segments (segment size %d bytes): %s", object.FullName(), f.Job.Segmenting.SegmentSize, err.Error())
+		return false
+	}
 
-	// file was not transferred correctly - cleanup manifest and segments
-	cleanupFailedUpload(ctx, object)
-	return false
+	err = lo.WriteManifest(ctx, hdr.ToOpts())
+	if err != nil {
+		logg.Error("PUT %s as Static Large Object failed while writing SLO manifest: %s", object.FullName(), err.Error())
+		return false
+	}
+
+	logg.Info("PUT %s has created a Static Large Object with segments in %s/%s/",
+		object.FullName(), lo.SegmentContainer().Name(), lo.SegmentPrefix(),
+	)
+	return true
 }
 
 func cleanupFailedUpload(ctx context.Context, object *schwift.Object) {
