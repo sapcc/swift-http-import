@@ -10,7 +10,7 @@ require (
 	github.com/klauspost/compress v1.20.5
 	github.com/sapcc/go-api-declarations v1.25.1
 	github.com/sapcc/go-bits v0.0.0-20261203170234-1369d8cfc216
-	github.com/ulikunitz/xz v0.5.17
+	github.com/ulikunitz/xz v0.5.18
 	go.xyrillian.de/gg v1.21.0
 	go.xyrillian.de/schwift/v2 v2.2.2
 	golang.org/x/net v0.63.0
