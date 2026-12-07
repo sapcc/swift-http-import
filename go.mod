@@ -9,9 +9,9 @@ require (
 	github.com/gophercloud/utils/v2 v2.0.0-20261130144151-10bef8345b5d
 	github.com/klauspost/compress v1.20.5
 	github.com/sapcc/go-api-declarations v1.25.1
-	github.com/sapcc/go-bits v0.0.0-20261203170234-1369d8cfc216
+	github.com/sapcc/go-bits v0.0.0-20261207105343-eebd8c4cbfc2
 	github.com/ulikunitz/xz v0.5.18
-	go.xyrillian.de/gg v1.21.0
+	go.xyrillian.de/gg v1.22.0
 	go.xyrillian.de/schwift/v2 v2.2.2
 	golang.org/x/net v0.63.0
 	gopkg.in/yaml.v2 v2.4.0
