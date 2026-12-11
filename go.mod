@@ -9,11 +9,11 @@ require (
 	github.com/gophercloud/utils/v2 v2.0.0-20261130144151-10bef8345b5d
 	github.com/klauspost/compress v1.20.5
 	github.com/sapcc/go-api-declarations v1.25.1
-	github.com/sapcc/go-bits v0.0.0-20261207105343-eebd8c4cbfc2
+	github.com/sapcc/go-bits v0.0.0-20261210170130-49c6c2318063
 	github.com/ulikunitz/xz v0.5.18
 	go.xyrillian.de/gg v1.22.0
 	go.xyrillian.de/schwift/v2 v2.2.3
-	golang.org/x/net v0.64.0
+	golang.org/x/net v0.65.0
 	gopkg.in/yaml.v2 v2.4.0
 	pault.ag/go/debian v0.21.4
 )
@@ -24,8 +24,8 @@ require (
 	github.com/jpillora/longestcommon v0.0.0-20161227235612-adb9d91ee629 // indirect
 	github.com/kr/pretty v0.1.0 // indirect
 	github.com/kr/text v0.2.0 // indirect
-	golang.org/x/crypto v0.60.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/crypto v0.61.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
 	gopkg.in/check.v1 v1.0.0-20190902080502-41f04d3bba15 // indirect
 	pault.ag/go/topsort v0.1.1 // indirect
 )
