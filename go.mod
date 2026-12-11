@@ -12,7 +12,7 @@ require (
 	github.com/sapcc/go-bits v0.0.0-20261207105343-eebd8c4cbfc2
 	github.com/ulikunitz/xz v0.5.18
 	go.xyrillian.de/gg v1.22.0
-	go.xyrillian.de/schwift/v2 v2.2.2
+	go.xyrillian.de/schwift/v2 v2.2.3
 	golang.org/x/net v0.63.0
 	gopkg.in/yaml.v2 v2.4.0
 	pault.ag/go/debian v0.21.4
