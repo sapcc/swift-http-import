@@ -3,14 +3,20 @@ SPDX-FileCopyrightText: 2025 SAP SE or an SAP affiliate company
 SPDX-License-Identifier: Apache-2.0
 -->
 
-## v2.12.0 - TBD
+## [Unreleased]
 
-Changes:
-- Removed the dependency on <https://github.com/google/go-github>.
-  We now use our own code to interact with the GitHub API for listing releases.
+### Changed
+
+- Swift Uploads: Log which SLO step failed, improving error diagnosis.
 - While parsing metadata for Debian and Yum repositories,
   we now do not hold the full uncompressed payload in memory anymore.
   This significantly reduces peak memory usage esp. for large Yum repositories.
+- Avoid symlink loops while scraping Debian repositories.
+- Report imported GPG key IDs and preserve leading zeroes.
+- Switch to a maintained OpenPGP library with ECC support required by Debian stable repositories.
+- Don’t fail Docker builds when there are no `certs/*.crt` files.
+- Removed the dependency on <https://github.com/google/go-github>.
+  We now use our own code to interact with the GitHub API for listing releases.
 
 ## v2.11.0 - 2025-11-21
 
@@ -87,8 +93,6 @@ New features:
 
   jobs: ...
   ```
-
-[app-cred]: https://docs.openstack.org/python-openstackclient/latest/cli/command-objects/application-credentials.html
 
 Changes:
 - All dependencies have been upgraded to their latest versions.
@@ -254,3 +258,5 @@ Bugfixes:
 ## v1.0.0 - 2017-08-18
 
 Initial release.
+
+[app-cred]: https://docs.openstack.org/python-openstackclient/latest/cli/command-objects/application-credentials.html
